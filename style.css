@@ -1,3 +1,6 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
+@import url("https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap");
+
 @font-face {
   font-family: "Oswald";
   font-style: normal;
@@ -5,7 +8,6 @@
   font-display: swap;
   src: url("fonts/oswald.light.ttf") format("truetype");
 }
-@import url("https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap");
 
 /* Override the platform's blue #42C2D5 focus-visible outline with orange */
 :focus-visible {
