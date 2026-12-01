@@ -1,6 +1,9 @@
 
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { transform } from "esbuild";
+
+// Create distribution directory
+await mkdir("dist", { recursive: true });
 
 const scripts = [
   "scripts/nav.js",
@@ -25,16 +28,18 @@ const js = await transform(combined, {
   target: "es2020"
 });
 
-await writeFile("enrole.min.js", js.code);
+await writeFile("dist/enrole.min.js", js.code);
+
+// Adjust relative font paths for dist/
+const cssSource = (await readFile("style.css", "utf8"))
+  .replaceAll('url("fonts/', 'url("../fonts/');
 
 // Minify CSS
-const cssSource = await readFile("style.css", "utf8");
-
 const css = await transform(cssSource, {
   loader: "css",
   minify: true
 });
 
-await writeFile("style.min.css", css.code);
+await writeFile("dist/style.min.css", css.code);
 
-console.log("✅ Enrole production files generated!");
+console.log("✅ Enrole distribution files generated!");
