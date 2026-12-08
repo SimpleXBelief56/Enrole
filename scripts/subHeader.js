@@ -58,7 +58,7 @@
 
 		var params = new URLSearchParams(location.search);
 
-		var isCredentialProgram = /\/index\.jsp$/.test(location.pathname) && !!params.get("categoryId") && !!params.get("certificateId");
+		var isCredentialProgram = /\/certificate\.jsp$/.test(location.pathname) && !!params.get("categoryId") && !!params.get("certificateId");
 
 		// Rewrite the platform's "Courses" listing header to include the page
 		// title. Capitalize "Courses" to match the rest of the headings.
