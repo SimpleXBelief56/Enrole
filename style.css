@@ -719,6 +719,11 @@ html.cf-category-page h1.subHeader + div.courses h2.subheadinglink {
   border-bottom: none;
   /* border-bottom: 0px solid #42C2D5; */
 }
+
+.subHeader--hidden{
+  display: none !important;
+}
+
 .subHeader:not(:first-child) {
   margin-top: 1.5rem;
 }
