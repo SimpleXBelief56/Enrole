@@ -250,7 +250,7 @@
 
       var img = document.createElement("img");
 
-      img.src = isTest ? "../images/custom/general/044a20a3-da86-45cf-a328-446a3b9f5ef7.jpg" : "../images/custom/general/806ba7ba-133f-4a70-a326-05620a1886e6.jpg";
+      img.src = isTest ? "../images/custom/general/e94ea4ec-0d2d-49a9-940a-5662d7600149.png" : "../images/custom/general/8ff46553-66e1-4c66-8344-2effa50a587c.png";
 
       img.alt = "Watch our How to Register Video";
 
