@@ -56,12 +56,20 @@
 			cardContainer.parentNode.insertBefore(cardsHeader, cardContainer);
 		}
 
+		var params = new URLSearchParams(location.search);
+
+		var isCredentialProgram = /\/index\.jsp$/.test(location.pathname) && !!params.get("categoryId") && !!params.get("certificateId");
+
 		// Rewrite the platform's "Courses" listing header to include the page
 		// title. Capitalize "Courses" to match the rest of the headings.
-		var headers = mainContent.querySelectorAll('h1.subHeader');
+		var headers = mainContent.querySelectorAll('h1.subHeader:not(.subHeader--page-title)');
 		for (var h = 0; h < headers.length; h++) {
 			if (headers[h].textContent.trim() === 'Courses') {
-				headers[h].textContent = 'All ' + label + ' Courses';
+				if(isCredentialProgram){
+					headers[h].classList.add("subHeader--hidden");
+				} else {
+					headers[h].textContent = 'All ' + label + ' Courses';
+				}
 				break;
 			}
 		}
