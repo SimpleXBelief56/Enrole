@@ -241,6 +241,23 @@
     targetUl.id = "cf-merged-menu";
     targetUl.parentNode.insertBefore(toggle, targetUl);
 
+    var isHomePage = /\/index\.jsp$/.test(location.pathname) && !location.search;
+
+    if(isHomePage && ( isTest || isProduction)){
+      var banner = document.createElement("a");
+      banner.className = "cf-registration-video";
+      banner.href = isTest ? "https://www.enrole.com:8443/testcebergen/jsp/index.jsp?categoryId=1FC12180" : "https://www.enrole.com/cebergen/jsp/index.jsp?categoryId=E4CD1AE8";
+
+      var img = document.createElement("img");
+
+      img.src = isTest ? "../images/custom/general/044a20a3-da86-45cf-a328-446a3b9f5ef7.jpg" : "../images/custom/general/806ba7ba-133f-4a70-a326-05620a1886e6.jpg";
+
+      img.alt = "Watch our How to Register Video";
+
+      banner.appendChild(img);
+      targetUl.insertAdjacentElement("afterend", banner);
+    }
+
     var labelEl = toggle.querySelector(".cf-mobile-menu-toggle-label");
 
     toggle.addEventListener("click", function () {
