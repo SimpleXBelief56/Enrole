@@ -407,12 +407,32 @@ html.cf-category-page h1.subHeader + div.courses h2.subheadinglink {
   display: block;
   width: 100%;
   margin-top: 8px;
+  /* Bergen purple shows through the space object-fit:contain leaves behind */
+  background-color: #3e0c70;
 }
 
 .cf-registration-video img{
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+}
+
+/*
+ * Desktop only: sidebar-menu.js measures the bottom of the lowest program card
+ * and publishes it as --cf-registration-video-height so the banner ends level
+ * with the cards. The auto fallback keeps the natural-height behaviour until
+ * the first measurement lands. Below 768px this rule does not apply, so the
+ * banner keeps its original mobile styling.
+ */
+@media (min-width: 768px) {
+  .cf-registration-video{
+    height: var(--cf-registration-video-height, auto);
+  }
+
+  .cf-registration-video img{
+    height: 100%;
+  }
 }
 
 #popularContainer > .leftMenu > ul > li:first-child a {
