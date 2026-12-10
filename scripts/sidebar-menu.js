@@ -250,12 +250,13 @@
 
       var img = document.createElement("img");
 
-      img.src = isTest ? "../images/custom/general/e94ea4ec-0d2d-49a9-940a-5662d7600149.png" : "../images/custom/general/8ff46553-66e1-4c66-8344-2effa50a587c.png";
+      img.src = isTest ? "../images/custom/general/7af132db-dc0d-40a8-aca3-768e451375e8.png" : "../images/custom/general/ed0fc70a-3f09-46d6-a24e-222349b455ac.png";
 
       img.alt = "Watch our How to Register Video";
 
       banner.appendChild(img);
       targetUl.insertAdjacentElement("afterend", banner);
+      initBannerHeight(banner);
     }
 
     var labelEl = toggle.querySelector(".cf-mobile-menu-toggle-label");
@@ -266,6 +267,104 @@
       labelEl.textContent = open ? "Menu" : "Close";
       targetUl.classList.toggle("cf-mobile-open", !open);
     });
+  }
+
+  // ── Registration video banner height ──────────────────────────────────────
+  // On desktop the banner is stretched until its bottom edge lands level with
+  // the bottom of the lowest program card. The measured height is published as
+  // --cf-registration-video-height; style.css owns how it is applied. Below
+  // BANNER_DESKTOP_MIN_WIDTH the property is dropped so the banner reverts to
+  // its mobile styling.
+
+  var BANNER_DESKTOP_MIN_WIDTH = 768;
+  var bannerHeightObserver = null;
+  var bannerHeightScheduled = false;
+  var bannerHeightApplied = "";
+  var bannerResizeListenerAdded = false;
+
+  // Bottom edge of the lowest program card, or 0 when there are none.
+  function lowestCardBottom() {
+    var cards = document.querySelectorAll("#content .cardContainer a.imageCard");
+    var bottom = 0;
+    for (var c = 0; c < cards.length; c++) {
+      var rect = cards[c].getBoundingClientRect();
+      // Cards measure 0px tall before their content has laid out.
+      if (!rect.height) continue;
+      if (rect.bottom > bottom) bottom = rect.bottom;
+    }
+    return cards.length ? bottom : 0;
+  }
+
+  function clearBannerHeight(banner) {
+    // Only touch the DOM once — the property may already be unset.
+    if (!bannerHeightApplied) return;
+    bannerHeightApplied = "";
+    banner.style.removeProperty("--cf-registration-video-height");
+  }
+
+  function updateBannerHeight(banner) {
+    var isDesktop = window.matchMedia(
+      "(min-width: " + BANNER_DESKTOP_MIN_WIDTH + "px)"
+    ).matches;
+
+    if (!isDesktop) {
+      clearBannerHeight(banner);
+      return;
+    }
+
+    var height = lowestCardBottom() - banner.getBoundingClientRect().top;
+
+    // No cards to align to yet, or the banner already starts below them.
+    if (!isFinite(height) || height <= 0) {
+      clearBannerHeight(banner);
+      return;
+    }
+
+    // Whole pixels keep sub-pixel jitter from churning the DOM.
+    var value = Math.round(height) + "px";
+    if (value === bannerHeightApplied) return;
+
+    bannerHeightApplied = value;
+    banner.style.setProperty("--cf-registration-video-height", value);
+  }
+
+  // Coalesce bursts of resize/observer callbacks into a single measurement.
+  function scheduleBannerHeight(banner) {
+    if (bannerHeightScheduled) return;
+    bannerHeightScheduled = true;
+    window.requestAnimationFrame(function () {
+      bannerHeightScheduled = false;
+      updateBannerHeight(banner);
+    });
+  }
+
+  function initBannerHeight(banner) {
+    // One listener for the lifetime of the page, however often this runs.
+    if (!bannerResizeListenerAdded) {
+      bannerResizeListenerAdded = true;
+      window.addEventListener("resize", function () {
+        scheduleBannerHeight(banner);
+      });
+    }
+
+    // Measure on the first frame, before the browser paints, so the banner
+    // doesn't visibly jump from its natural height to the final one.
+    scheduleBannerHeight(banner);
+
+    // Without ResizeObserver the resize listener still covers viewport changes;
+    // only card-driven changes would go untracked.
+    if (typeof ResizeObserver === "undefined") return;
+    if (bannerHeightObserver) return;
+
+    var cards = document.querySelectorAll("#content .cardContainer a.imageCard");
+    if (!cards.length) return;
+
+    bannerHeightObserver = new ResizeObserver(function () {
+      scheduleBannerHeight(banner);
+    });
+    for (var c = 0; c < cards.length; c++) {
+      bannerHeightObserver.observe(cards[c]);
+    }
   }
 
   if (document.readyState === "loading") {
