@@ -73,6 +73,18 @@
 				break;
 			}
 		}
+
+		// Hide the platform's duplicate header on the login page: the
+		// h1.subHeader that directly follows the custom page title inserted
+		// above. Anchoring the selector to .subHeader--page-title via the
+		// sibling combinator guarantees only that one header is hidden and
+		// the page title itself is never selected.
+		if (/\/login\.jsp$/.test(location.pathname)) {
+			var duplicateHeader = mainContent.querySelector('.subHeader--page-title ~ h1.subHeader:not(.subHeader--page-title)');
+			if (duplicateHeader) {
+				duplicateHeader.classList.add("subHeader--hidden");
+			}
+		}
 	}
 
 	if (document.readyState === 'loading') {
