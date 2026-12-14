@@ -411,6 +411,10 @@ html.cf-category-page h1.subHeader + div.courses h2.subheadinglink {
   background-color: #3e0c70;
 }
 
+.cf-registration-video:hover{
+  background-color: #3e0c70;
+}
+
 .cf-registration-video img{
   display: block;
   width: 100%;
