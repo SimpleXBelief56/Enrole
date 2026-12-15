@@ -8,7 +8,6 @@ __pycache__/
 *.sqlite3
 *.env
 *.egg-info/
-dist/
 build/
 *.egg
 *.tar.gz

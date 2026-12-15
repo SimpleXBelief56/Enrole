@@ -402,6 +402,43 @@ html.cf-category-page h1.subHeader + div.courses h2.subheadinglink {
 .leftMenu ul li a {
   background: #eee;
 }
+
+.cf-registration-video{
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  /* Bergen purple shows through the space object-fit:contain leaves behind */
+  background-color: #3e0c70;
+}
+
+.cf-registration-video:hover{
+  background-color: #3e0c70;
+}
+
+.cf-registration-video img{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/*
+ * Desktop only: sidebar-menu.js measures the bottom of the lowest program card
+ * and publishes it as --cf-registration-video-height so the banner ends level
+ * with the cards. The auto fallback keeps the natural-height behaviour until
+ * the first measurement lands. Below 768px this rule does not apply, so the
+ * banner keeps its original mobile styling.
+ */
+@media (min-width: 768px) {
+  .cf-registration-video{
+    height: var(--cf-registration-video-height, auto);
+  }
+
+  .cf-registration-video img{
+    height: 100%;
+  }
+}
+
 #popularContainer > .leftMenu > ul > li:first-child a {
   background-image: linear-gradient(-155deg, #0000001a, #0000 60%);
 }
@@ -706,6 +743,11 @@ html.cf-category-page h1.subHeader + div.courses h2.subheadinglink {
   border-bottom: none;
   /* border-bottom: 0px solid #42C2D5; */
 }
+
+.subHeader--hidden{
+  display: none !important;
+}
+
 .subHeader:not(:first-child) {
   margin-top: 1.5rem;
 }
@@ -1092,6 +1134,10 @@ a:focus-visible,
     display: block !important;
   }
 
+  .cf-registration-video{
+    display: none;
+  }
+
   /* Show the toggle button on mobile */
   .cf-mobile-menu-toggle {
     display: flex !important;
@@ -1129,6 +1175,10 @@ a:focus-visible,
     padding: 13px 15px;
     font-size: 1rem;
     text-align: left;
+  }
+
+  .leftMenu > ul.cf-mobile-open + .cf-registration-video {
+    display: block;
   }
 
   /* Header: logo and cart on the same row, login form hidden on mobile.

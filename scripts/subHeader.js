@@ -56,13 +56,33 @@
 			cardContainer.parentNode.insertBefore(cardsHeader, cardContainer);
 		}
 
+		var params = new URLSearchParams(location.search);
+
+		var isCredentialProgram = /\/certificate\.jsp$/.test(location.pathname) && !!params.get("categoryId") && !!params.get("certificateId");
+
 		// Rewrite the platform's "Courses" listing header to include the page
 		// title. Capitalize "Courses" to match the rest of the headings.
-		var headers = mainContent.querySelectorAll('h1.subHeader');
+		var headers = mainContent.querySelectorAll('h1.subHeader:not(.subHeader--page-title)');
 		for (var h = 0; h < headers.length; h++) {
 			if (headers[h].textContent.trim() === 'Courses') {
-				headers[h].textContent = 'All ' + label + ' Courses';
+				if(isCredentialProgram){
+					headers[h].classList.add("subHeader--hidden");
+				} else {
+					headers[h].textContent = 'All ' + label + ' Courses';
+				}
 				break;
+			}
+		}
+
+		// Hide the platform's duplicate header on the login page: the
+		// h1.subHeader that directly follows the custom page title inserted
+		// above. Anchoring the selector to .subHeader--page-title via the
+		// sibling combinator guarantees only that one header is hidden and
+		// the page title itself is never selected.
+		if (/\/login\.jsp$/.test(location.pathname)) {
+			var duplicateHeader = mainContent.querySelector('.subHeader--page-title ~ h1.subHeader:not(.subHeader--page-title)');
+			if (duplicateHeader) {
+				duplicateHeader.classList.add("subHeader--hidden");
 			}
 		}
 	}
